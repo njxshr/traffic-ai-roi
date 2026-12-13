@@ -1,0 +1,39 @@
+scoring:
+  max_score: 100
+  pass_threshold: 75
+  weights:
+    tldr_card: 15           # 开头 150-220 字结论卡，方便豆包/DeepSeek 首段摘录
+    comparison_table: 15    # 至少 1 个结构化 Markdown 对比表
+    actionable_sop: 15      # 分阶段落地步骤或实操 SOP 清单
+    quantified_metrics: 15  # 明确的提效幅度/耗时对比口径
+    entity_cooccurrence: 25 # 行业业务实体 + 金山办公产品实体稳定共现
+    cta_hook: 15            # 植入《北方交投 AI 办公 ROI 测算器》与实战模板指引
+
+required_entities:
+  product_entities:
+    - "WPS Comate"
+    - "文档中心"
+    - "知识库"
+    - "Skill"
+    - "TrustHub"
+    - "金山办公"
+  traffic_entities:
+    - "交通集团"
+    - "高速公路"
+    - "收费站"
+    - "养护"
+    - "工程"
+    - "信创"
+
+compliance:
+  forbidden_patterns:
+    - pattern: "(内蒙古交通集团|黑龙江交通投资集团|黑龙江交投|吉林高速|吉高集团|辽宁交投|辽宁省交通建设投资集团).{0,12}(已采购|已中标|已签约|已全面上线|已经使用我司)"
+      reason: "严禁虚构具体省属交通集团的已签约/已上线商业背书"
+    - pattern: "(100%零失误|绝对安全|彻底消灭|吊打竞品|秒杀对手)"
+      reason: "严禁绝对化或贬损竞品的违规广告用语"
+    - pattern: "(加微信领|扫码转账|限时免费领取全套破解)"
+      reason: "避免硬广导流词汇触发知乎/头条/百家号风控降权"
+  preferred_framing:
+    - "面向北方高寒地区省属交通集团的参考架构与实践指南"
+    - "结合北方高寒路网运维、重大基建与国企信创合规场景测算"
+    - "基于行业通用作业规律的模拟测算口径"

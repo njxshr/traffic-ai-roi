@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://njxshr.github.io/traffic-ai-roi/sitemap.xml

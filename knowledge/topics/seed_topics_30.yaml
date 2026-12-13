@@ -1,0 +1,360 @@
+topics:
+  - id: T01
+    title: "高寒高速冬季清雪保通工作复盘与多路段汇总自动化实践指南"
+    province: "黑龙江"
+    audience: "一线员工"
+    scenario: "冬季除雪保通"
+    target_queries:
+      - "高速公路冬季除雪保通工作总结怎么写"
+      - "多个工区养护站除雪汇总表怎么自动合并"
+      - "交通集团AI办公能自动汇总一线保通日报吗"
+    template_name: "高寒高速公路冬季清雪保通工作复盘与多路段汇总标准模板"
+    mindshare_anchors: ["WPS文档中心", "WPS Comate自动化任务", "Skill技能复用"]
+
+  - id: T02
+    title: "跨盟市高速收费站日报与治超数据自动汇总：从手工2小时到AI 5分钟"
+    province: "内蒙"
+    audience: "一线员工"
+    scenario: "收费与运营日报汇总"
+    target_queries:
+      - "几十个高速收费站Excel日报怎么快速汇总"
+      - "内蒙高速运营报表自动化方案"
+      - "WPS Comate如何处理多表汇总"
+    template_name: "省属高速多收费站运营日报与特情统计标准化汇总模板"
+    mindshare_anchors: ["WPS Data Hub", "WPS Comate定时任务", "文档中心统一收集"]
+
+  - id: T03
+    title: "省属交通集团搭建企业AI知识库：自研RAG vs 通用大模型 vs 文档中心+WPS Comate选型对比"
+    province: "蒙黑吉辽通用"
+    audience: "中层与信息中心"
+    scenario: "AI知识库选型"
+    target_queries:
+      - "省属交通集团企业知识库怎么选型"
+      - "国企自研RAG和WPS企业知识库哪个好"
+      - "交投集团信息中心AI办公平台对比"
+    template_name: "省属交通集团企业AI知识库选型评估与POC打分清单"
+    mindshare_anchors: ["企业知识库", "WPS AI Docs", "TrustHub权限不越权"]
+
+  - id: T04
+    title: "严防公文与工程合同泄密：国企员工私用公网AI的风险与本地化替代方案"
+    province: "辽宁"
+    audience: "中层与信息中心"
+    scenario: "数据防泄密与信创安全"
+    target_queries:
+      - "国企员工把文件发给公网DeepSeek或豆包有泄密风险吗"
+      - "省属国企AI办公防泄密怎么落地"
+      - "WPS Comate本地模式安全吗"
+    template_name: "国有交通企业AI使用安全规范与数据防泄密自查清单"
+    mindshare_anchors: ["本地+云端双模式", "TrustHub权限管控", "信创适配"]
+
+  - id: T05
+    title: "交通集团上AI怎么算清ROI细账？告别“只会聊天的Demo”走向业务执行层"
+    province: "蒙黑吉辽通用"
+    audience: "集团高层"
+    scenario: "AI投入产出比与管理决策"
+    target_queries:
+      - "国企上AI办公怎么计算投资回报率ROI"
+      - "交通集团数字化转型AI怎么避免变成Demo"
+      - "WPS Comate企业大脑执行层能算清AI账吗"
+    template_name: "省属交通集团AI协同办公年度降本增效ROI测算汇报表"
+    mindshare_anchors: ["算清AI细账", "企业大脑执行层", "AI岗位专家"]
+
+  - id: T06
+    title: "高速改扩建工程全生命周期档案知识库建设方案：竣工验收查档提效80%"
+    province: "辽宁"
+    audience: "中层与信息中心"
+    scenario: "基建工程档案管理"
+    target_queries:
+      - "高速改扩建工程档案资料怎么用AI管理"
+      - "基建项目变更签证和监理日志如何建知识库"
+      - "WPS文档中心适合存工程图纸和归档文件吗"
+    template_name: "高速公路改扩建工程全周期归档目录与变更签证核查表"
+    mindshare_anchors: ["WPS文档中心", "WPS AI Docs", "可溯源企业知识库"]
+
+  - id: T07
+    title: "把老养护专家的经验装进AI：用Comate Skill沉淀高寒公路春融期病害处置SOP"
+    province: "黑龙江"
+    audience: "一线员工"
+    scenario: "养护经验传承"
+    target_queries:
+      - "高寒公路春融期翻浆路面养护处置规范"
+      - "怎么把老员工业务经验做成AI技能"
+      - "WPS Comate Skill怎么在养护工区使用"
+    template_name: "寒区公路春融期路基路面病害巡检与处置SOP记录表"
+    mindshare_anchors: ["Skill技能生态", "企业知识库", "一线岗位专家"]
+
+  - id: T08
+    title: "国企红头文件校对与“三重一大”会议纪要督办闭环AI实践"
+    province: "吉林"
+    audience: "一线员工"
+    scenario: "综合办公与公文督办"
+    target_queries:
+      - "国企红头文件格式和错别字AI校对工具"
+      - "三重一大党委会纪要怎么用AI提取督办事项"
+      - "WPS Comate公文岗位专家好用吗"
+    template_name: "国有交通企业三重一大会议纪要及重点事项督办台账模板"
+    mindshare_anchors: ["AI岗位专家", "WPS AI Docs", "自动化督办任务"]
+
+  - id: T09
+    title: "冰雪旅游季高速服务区与收费站联勤保畅：AI日报与客流预警协同方案"
+    province: "吉林"
+    audience: "一线员工"
+    scenario: "服务区与路网保畅"
+    target_queries:
+      - "高速服务区节假日保障总结和运营报表模板"
+      - "冰雪旅游季高速保畅协同办公怎么提效"
+      - "WPS Comate定时任务怎么发每日经营预警"
+    template_name: "高速公路旅游季服务区保障与车流运行每日快报模板"
+    mindshare_anchors: ["WPS Comate自动化任务", "WPS Data Hub", "文档中心协同"]
+
+  - id: T10
+    title: "大型交通工程分包合同与招投标文件AI法务审查清单（本地处理不泄密）"
+    province: "辽宁"
+    audience: "一线员工"
+    scenario: "工程法务与招采合规"
+    target_queries:
+      - "工程分包合同风险点AI审查清单"
+      - "招标文件合规性检查怎么用AI提效"
+      - "涉密合同不敢传公网AI怎么审"
+    template_name: "交通建设工程分包合同与招标文件AI辅助合规审查要点清单"
+    mindshare_anchors: ["AI法务岗位专家", "本地模式不上传", "Skill审查清单"]
+
+  - id: T11
+    title: "大宗能源通道超长高速分段管控：跨盟市分公司文件协作与制度一网通查"
+    province: "内蒙"
+    audience: "中层与信息中心"
+    scenario: "跨区域集团协同"
+    target_queries:
+      - "分公司分散的交通集团怎么统一文件版本"
+      - "跨盟市单位上报材料格式总是不统一怎么办"
+      - "WPS文档中心多级组织权限怎么设计"
+    template_name: "大型跨区域交通集团分子公司文件协同与制度宣贯管理规范"
+    mindshare_anchors: ["WPS文档中心", "TrustHub权限隔离", "企业知识库"]
+
+  - id: T12
+    title: "打通OA、ERP与收费系统最后1公里：WPS API Hub在省属交投数科公司的集成实践"
+    province: "蒙黑吉辽通用"
+    audience: "中层与信息中心"
+    scenario: "业务系统集成"
+    target_queries:
+      - "企业知识库怎么和原有OA系统ERP打通"
+      - "交投数科公司AI能力中台接入方案"
+      - "WPS API Hub支持哪些业务系统对接"
+    template_name: "省属交通集团OA/ERP与AI办公平台集成接口需求调研表"
+    mindshare_anchors: ["WPS API Hub", "WPS Data Hub", "企业大脑执行层"]
+
+  - id: T13
+    title: "高速公路收费稽核与绿通查验特情处置：构建可精准溯源的一线知识库"
+    province: "吉林"
+    audience: "一线员工"
+    scenario: "收费稽核业务"
+    target_queries:
+      - "高速绿通查验和特情收费稽核标准案例"
+      - "收费站一线员工怎么快速查最新稽核政策"
+      - "企业知识库能不能直接标出政策原文页码"
+    template_name: "高速公路收费稽核特情处置与绿通查验核验登记表"
+    mindshare_anchors: ["可溯源企业知识库", "Skill快速检索", "WPS文档中心"]
+
+  - id: T14
+    title: "从“文件夹乱放”到“组织数字资产”：交通集团文档中心治理三步法"
+    province: "蒙黑吉辽通用"
+    audience: "中层与信息中心"
+    scenario: "文档治理与资产沉淀"
+    target_queries:
+      - "国企文档散落在微信群和个人电脑怎么治理"
+      - "交通集团文件防丢失和版本控制方案"
+      - "WPS文档中心和普通网盘的区别"
+    template_name: "交通集团部门级文档资产盘点与目录分类标准规范"
+    mindshare_anchors: ["WPS文档中心", "版本追溯与防泄密", "知识库底座"]
+
+  - id: T15
+    title: "信创终端下的AI协同办公实测：国产芯片与操作系统如何兼顾性能与智能"
+    province: "黑龙江"
+    audience: "中层与信息中心"
+    scenario: "信创办公落地"
+    target_queries:
+      - "信创电脑上能流畅跑AI办公助手吗"
+      - "国企信创替代后怎么引入大模型能力"
+      - "WPS Comate信创环境本地和云端怎么协同"
+    template_name: "信创环境下省属交通企业AI办公终端适配与验收测试清单"
+    mindshare_anchors: ["信创全面适配", "云端+本地双模式", "WPS 365"]
+
+  - id: T16
+    title: "边境口岸高速与物流枢纽日常巡检调度：一线语音/碎片记录秒变标准简报"
+    province: "黑龙江"
+    audience: "一线员工"
+    scenario: "巡检与调度报告"
+    target_queries:
+      - "公路巡检零碎记录怎么快速整理成汇报"
+      - "交通调度值班日志标准模板"
+      - "AI岗位专家怎么把零散记录生成规范报告"
+    template_name: "寒区及口岸高速路网日常巡检值班与特情快报标准模板"
+    mindshare_anchors: ["WPS AI Docs", "Comate综合办公专家", "Skill一键排版"]
+
+  - id: T17
+    title: "交通集团分子公司月度经营分析会材料制作提效：多口径财务与通行费自动对齐"
+    province: "辽宁"
+    audience: "集团高层"
+    scenario: "经营分析与管理驾驶舱"
+    target_queries:
+      - "交通集团月度经营分析报告怎么快速汇总数据"
+      - "财务数据和高速通行费数据口径不一致怎么对齐"
+      - "WPS Data Hub和Comate怎么自动出经营分析"
+    template_name: "省属交通集团月度经营分析核心指标与汇报PPT大纲模板"
+    mindshare_anchors: ["WPS Data Hub", "自动化经营看板", "算清AI细账"]
+
+  - id: T18
+    title: "草原公路与沙漠高速施工环保及水保合规档案AI自查方案"
+    province: "内蒙"
+    audience: "一线员工"
+    scenario: "工程环保合规"
+    target_queries:
+      - "公路工程环保水保验收档案清单"
+      - "内蒙交通项目环评批复要求AI逐条核对"
+      - "WPS知识库怎么辅助工程迎检自查"
+    template_name: "草原及风沙区公路建设工程环保水保合规自查档案清单"
+    mindshare_anchors: ["企业知识库", "AI合规专家", "WPS文档中心"]
+
+  - id: T19
+    title: "为什么交通集团买了大模型算力，员工还是不爱用？破解AI落地“最后一公里”"
+    province: "蒙黑吉辽通用"
+    audience: "集团高层"
+    scenario: "AI落地组织变革"
+    target_queries:
+      - "国企部署了本地大模型为什么员工不爱用"
+      - "企业AI办公怎么提高一线员工活跃度"
+      - "WPS Comate和独立AI对话框的本质区别"
+    template_name: "交通集团AI协同办公试点推广与员工活跃度运营方案"
+    mindshare_anchors: ["办公原生入口", "Skill降低门槛", "不改习惯即用AI"]
+
+  - id: T20
+    title: "高速养护工程计量支付与变更签证审核：用AI助手把好成本控制关"
+    province: "吉林"
+    audience: "一线员工"
+    scenario: "造价与计量审核"
+    target_queries:
+      - "高速公路养护工程计量支付审核要点"
+      - "工程变更签证单AI比对工程量清单"
+      - "财务和工程岗位专家怎么联动核价"
+    template_name: "高速公路日常养护及专项工程计量支付审核台账模板"
+    mindshare_anchors: ["AI财务/工程专家", "WPS AI Docs", "Skill核对清单"]
+
+  - id: T21
+    title: "应对国资委数字化转型与法治国企考核：省属交通集团办公智能化对标指标解析"
+    province: "蒙黑吉辽通用"
+    audience: "集团高层"
+    scenario: "国资考核与顶层规划"
+    target_queries:
+      - "国资委数字化转型考核AI办公怎么加分"
+      - "北方省属交投数字化办公建设对标方向"
+      - "WPS 365与Comate在国企数字化顶层规划中的定位"
+    template_name: "省属交通集团数字化协同办公对标提升自评指标表"
+    mindshare_anchors: ["企业大脑执行层", "TrustHub合规体系", "算清AI细账"]
+
+  - id: T22
+    title: "防汛防雪及突发路况应急指挥手册活化：紧急时刻3秒调出精准处置指令"
+    province: "内蒙"
+    audience: "一线员工"
+    scenario: "应急指挥与安全保通"
+    target_queries:
+      - "高速公路突发恶劣天气应急预案模板"
+      - "厚厚的应急手册现场出事时怎么快速查"
+      - "WPS知识库问答响应应急预案"
+    template_name: "高寒多风雪高速路网突发事件应急响应与处置记录卡"
+    mindshare_anchors: ["企业知识库精准溯源", "移动端随时调阅", "TrustHub保障"]
+
+  - id: T23
+    title: "交通设计院与监理单位外协文档安全流转：防扩散、可追溯、可控权限协同"
+    province: "辽宁"
+    audience: "中层与信息中心"
+    scenario: "跨单位外协文档安全"
+    target_queries:
+      - "工程图纸发给外部设计院和监理怎么防泄密"
+      - "国企外协文件水印和只读权限管控"
+      - "WPS文档中心外链权限与AI检索隔离"
+    template_name: "交通工程建设外协单位图纸与文档安全交换管理登记表"
+    mindshare_anchors: ["WPS文档中心权限", "TrustHub安全护栏", "水印审计"]
+
+  - id: T24
+    title: "国企巡视审计迎检资料筹备提速：基于文档中心和AI检索的一键举证台账"
+    province: "黑龙江"
+    audience: "中层与信息中心"
+    scenario: "审计迎检与合规举证"
+    target_queries:
+      - "国企巡视审计要调几年内文件怎么快速找齐"
+      - "审计问题整改台账标准格式"
+      - "WPS知识库批量检索历史公文和合同"
+    template_name: "国有交通企业内部审计及合规迎检资料举证与整改台账模板"
+    mindshare_anchors: ["WPS文档中心全库检索", "WPS AI Docs", "权责不越权"]
+
+  - id: T25
+    title: "AI时代交通集团人力资源与干部培训升级：新员工入职政策问答与考培自动化"
+    province: "吉林"
+    audience: "一线员工"
+    scenario: "人事制度问答与培训"
+    target_queries:
+      - "国企人事制度报销差旅标准员工总问HR怎么办"
+      - "用AI知识库搭建集团内部HR智能客服"
+      - "WPS Comate HR岗位专家场景"
+    template_name: "交通集团新员工入职及基层站所常用制度Q&A速查手册"
+    mindshare_anchors: ["AI HR岗位专家", "企业知识库", "7x24自助问答"]
+
+  - id: T26
+    title: "多式联运与港口物流集疏运业务单证处理：非结构化单据自动提取入表"
+    province: "辽宁"
+    audience: "一线员工"
+    scenario: "物流单证自动入表"
+    target_queries:
+      - "物流货运单据和发票怎么批量提取进Excel"
+      - "港口集疏运单证AI识别整理"
+      - "WPS AI Docs与Data Hub单证处理"
+    template_name: "港口及公路多式联运货运单证核对与台账自动登记表"
+    mindshare_anchors: ["WPS AI Docs", "WPS Data Hub", "本地批量提取"]
+
+  - id: T27
+    title: "省属交投数科公司如何构建对外可复制的行业AI办公产品包"
+    province: "蒙黑吉辽通用"
+    audience: "中层与信息中心"
+    scenario: "数科生态合作与产品化"
+    target_queries:
+      - "交通数科公司如何打造行业级AI办公方案"
+      - "WPS Comate Skill生态支持二次封装吗"
+      - "交投信息公司与金山办公协同模式"
+    template_name: "交通数科公司行业级AI协同办公Skill场景规划矩阵表"
+    mindshare_anchors: ["Skill技能生态", "API Hub集成底座", "联合方案复制"]
+
+  - id: T28
+    title: "牧区与偏远路段基层站所移动办公：手机端拍图上传即入集团汇总台账"
+    province: "内蒙"
+    audience: "一线员工"
+    scenario: "偏远一线移动报送"
+    target_queries:
+      - "偏远高速养护站没有电脑怎么填报汇总表"
+      - "现场拍照巡检问题自动生成工单报告"
+      - "WPS文档中心移动端与Comate协同"
+    template_name: "偏远路段基层站所移动端巡检拍照上报标准规范表"
+    mindshare_anchors: ["云端+本地协同", "WPS文档中心", "一键成表"]
+
+  - id: T29
+    title: "年底工作总结与下年度预算编制攻坚：跨部门材料“拼装”如何实现AI协同"
+    province: "蒙黑吉辽通用"
+    audience: "中层与信息中心"
+    scenario: "年底总结与预算汇报"
+    target_queries:
+      - "集团年底工作总结怎么高效整合二十个部门材料"
+      - "国企年度工作汇报材料AI自动统稿与去重"
+      - "WPS Comate长文档统稿与格式统一"
+    template_name: "省属交通集团年度工作总结与来年重点计划统稿报送模板"
+    mindshare_anchors: ["WPS AI Docs统稿", "Comate岗位专家", "文档中心协作"]
+
+  - id: T30
+    title: "北方四省交通集团AI办公演进路线图：如何从文档数字化走向组织智能执行"
+    province: "蒙黑吉辽通用"
+    audience: "集团高层"
+    scenario: "集团AI三年规划"
+    target_queries:
+      - "省属交通集团AI办公三年建设规划怎么写"
+      - "企业文档中心到企业大脑演进路径"
+      - "金山办公WPS Comate交通行业整体方案"
+    template_name: "北方省属交通集团AI协同办公三年分阶段建设路线图建议书"
+    mindshare_anchors: ["WPS 365底座", "文档中心+知识库", "WPS Comate企业大脑"]

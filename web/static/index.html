@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>蒙黑吉辽交通行业 GEO 内容营销工作台</title>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0f2942;
+      --blue: #1b6ef3;
+      --blue-soft: #eef4ff;
+      --border: #dce4ef;
+      --text: #1e293b;
+      --muted: #64748b;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      background: linear-gradient(120deg, #0f2942 0%, #17416b 100%);
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 2px 10px rgba(15, 41, 66, 0.16);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand { display: flex; flex-direction: column; gap: 3px; }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: 0.3px; }
+    .brand p { margin: 0; font-size: 12px; color: #cbd5e1; }
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .badge {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      color: #e2e8f0;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--blue); color: var(--blue); }
+    .btn-primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #1558c8; color: #fff; }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-ghost {
+      background: rgba(255,255,255,0.14);
+      border-color: rgba(255,255,255,0.28);
+      color: #fff;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.24); color: #fff; border-color: #fff; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 18px;
+      max-width: 1480px;
+      margin: 18px auto;
+      padding: 0 18px 24px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 2px 8px rgba(15, 41, 66, 0.04);
+      overflow: hidden;
+    }
+    .card-head {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--navy);
+      background: #fafcff;
+    }
+    .card-body { padding: 14px 16px; }
+
+    .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+    .input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(27, 110, 243, 0.12);
+    }
+
+    .topic-list {
+      max-height: 390px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+      padding-right: 4px;
+    }
+    .topic-item {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #fff;
+    }
+    .topic-item:hover { border-color: var(--blue); background: #f8fbff; }
+    .topic-item.active {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      box-shadow: 0 0 0 2px rgba(27, 110, 243, 0.14);
+    }
+    .topic-meta {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+      font-size: 11px;
+    }
+    .tag {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #eef2f7;
+      color: #334155;
+      font-weight: 600;
+    }
+    .tag-blue { background: #dbeafe; color: #1d4ed8; }
+    .tag-teal { background: #ccfbf1; color: #0f766e; }
+    .topic-title { font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--navy); }
+
+    .divider {
+      margin: 14px 0;
+      border-top: 1px dashed var(--border);
+    }
+    .field-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 8px 0 4px;
+      display: block;
+    }
+
+    .main-stack { display: flex; flex-direction: column; gap: 16px; }
+    .pipeline-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+    .step-pill {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 12px;
+      text-align: center;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .step-pill.active {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+    .step-pill.done {
+      border-color: #86efac;
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+    .progress-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1b6ef3, #0ea5e9);
+      transition: width 0.25s ease;
+    }
+
+    .audit-summary {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: #f8fbff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .score-ring {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .score-ring span { font-size: 20px; line-height: 1; }
+    .score-ring small { font-size: 10px; opacity: 0.8; font-weight: 500; }
+    .status-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .chip-ok { background: var(--ok-bg); color: var(--ok); }
+    .chip-warn { background: var(--warn-bg); color: var(--warn); }
+    .chip-err { background: var(--err-bg); color: var(--err); }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #fff;
+      border-color: var(--border);
+      color: var(--blue);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+
+    .preview-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .preview-content {
+      padding: 18px 20px;
+      min-height: 420px;
+      max-height: 680px;
+      overflow-y: auto;
+      background: #fff;
+    }
+    pre.md-box {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #1e293b;
+    }
+    .docx-card {
+      border: 1px solid #bfdbfe;
+      background: linear-gradient(135deg, #f0f7ff 0%, #ffffff 100%);
+      border-radius: 12px;
+      padding: 24px;
+      max-width: 680px;
+      margin: 12px auto;
+    }
+    .log-box {
+      margin-top: 10px;
+      background: #0f172a;
+      color: #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+      max-height: 120px;
+      overflow-y: auto;
+    }
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      display: none;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>蒙黑吉辽交通行业 GEO 内容营销工作台</h1>
+      <p>WPS Comate · 文档中心 · 企业知识库｜1 份深度母稿 → 5 端差异化成稿 + 百度文库 DOCX 模板</p>
+    </div>
+    <div class="header-actions">
+      <span id="provider-summary" class="badge">正在检测本地 CLI...</span>
+      <a href="/roi/" target="_blank" class="btn btn-ghost">打开 ROI 测算器 ↗</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- 左侧控制栏 -->
+    <aside class="card">
+      <div class="card-head">
+        <span>1. 选题库 & 引擎配置</span>
+        <span id="topic-count" style="font-size:12px;color:var(--muted);">30 题</span>
+      </div>
+      <div class="card-body">
+        <label class="field-label">模型执行引擎</label>
+        <select id="provider-select">
+          <option value="demo">demo（内置高质量 GEO 引擎 · 无需登录即刻跑通）</option>
+          <option value="gemini-cli">gemini-cli（本地 Gemini CLI · 需先完成授权）</option>
+          <option value="kimi-cli">kimi-cli（本地 Kimi CLI · 需先 kimi login）</option>
+          <option value="openai-api">openai-api（.env 配置 DeepSeek / 豆包 / 千问）</option>
+        </select>
+        <div id="provider-hint" style="font-size:12px;color:var(--muted);margin-top:5px;"></div>
+
+        <div class="divider"></div>
+
+        <div class="filters">
+          <select id="filter-province">
+            <option value="">全部省份视角</option>
+            <option value="内蒙">内蒙</option>
+            <option value="黑龙江">黑龙江</option>
+            <option value="吉林">吉林</option>
+            <option value="辽宁">辽宁</option>
+            <option value="蒙黑吉辽通用">蒙黑吉辽通用</option>
+          </select>
+          <select id="filter-audience">
+            <option value="">全部目标人群</option>
+            <option value="一线员工">一线员工</option>
+            <option value="中层与信息中心">中层与信息中心</option>
+            <option value="集团高层">集团高层</option>
+          </select>
+        </div>
+        <input id="filter-keyword" class="input" placeholder="搜场景关键词（如：除雪、知识库、泄密、ROI）..." />
+
+        <div id="topic-list" class="topic-list"></div>
+
+        <div class="divider"></div>
+        <details>
+          <summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--navy);">+ 或输入自定义选题</summary>
+          <label class="field-label">自定义文章标题</label>
+          <input id="custom-title" class="input" placeholder="例如：黑龙江高速冬季融雪剂调度与复盘自动化方案" />
+          <div class="filters" style="margin-top:8px;">
+            <select id="custom-province">
+              <option value="蒙黑吉辽通用">蒙黑吉辽通用</option>
+              <option value="内蒙">内蒙</option>
+              <option value="黑龙江">黑龙江</option>
+              <option value="吉林">吉林</option>
+              <option value="辽宁">辽宁</option>
+            </select>
+            <select id="custom-audience">
+              <option value="中层与信息中心">中层与信息中心</option>
+              <option value="一线员工">一线员工</option>
+              <option value="集团高层">集团高层</option>
+            </select>
+          </div>
+          <input id="custom-scenario" class="input" style="margin-top:4px;" placeholder="业务场景（如：工程档案管理）" />
+        </details>
+
+        <button id="generate-btn" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:14px;padding:11px;">
+          启动 5-Agent 流水线一键生成
+        </button>
+      </div>
+    </aside>
+
+    <!-- 右侧预览主区 -->
+    <section class="main-stack">
+      <div class="card">
+        <div class="card-head">
+          <span>2. 流水线状态 & 历史成果</span>
+          <select id="history-select" style="width:auto;min-width:260px;padding:5px 8px;font-size:12px;">
+            <option value="">选择历史生成记录...</option>
+          </select>
+        </div>
+        <div class="card-body">
+          <div class="pipeline-bar">
+            <div class="step-pill" data-step="planner">① 策划大纲</div>
+            <div class="step-pill" data-step="writer">② 深度母稿</div>
+            <div class="step-pill" data-step="auditor">③ GEO 质检</div>
+            <div class="step-pill" data-step="adapter">④ 5 端改写</div>
+            <div class="step-pill" data-step="docx">⑤ DOCX 模板</div>
+          </div>
+          <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+          <div id="status-text" style="font-size:13px;color:var(--muted);margin-top:8px;">
+            请在左侧选择一条选题并点击「启动 5-Agent 流水线一键生成」。
+          </div>
+          <div id="log-box" class="log-box" style="display:none;"></div>
+
+          <div id="audit-panel" class="audit-summary" style="display:none;">
+            <div class="score-ring">
+              <span id="audit-score">0</span>
+              <small>GEO分</small>
+            </div>
+            <div style="flex:1;min-width:240px;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong id="result-title" style="font-size:14px;color:var(--navy);"></strong>
+                <span id="compliance-badge" class="status-chip chip-ok">合规校验通过</span>
+              </div>
+              <div id="audit-entities" style="font-size:12px;color:var(--muted);margin-top:6px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="master">深度母稿</button>
+          <button class="tab-btn" data-tab="zhihu">知乎专栏版</button>
+          <button class="tab-btn" data-tab="wechat_html">微信公众号（富文本）</button>
+          <button class="tab-btn" data-tab="toutiao">今日头条 / 豆包</button>
+          <button class="tab-btn" data-tab="csdn">CSDN 技术架构</button>
+          <button class="tab-btn" data-tab="sohu_baijia">搜狐 / 百家号</button>
+          <button class="tab-btn" data-tab="outline">策划大纲</button>
+          <button class="tab-btn" data-tab="docx">百度文库 DOCX</button>
+        </div>
+        <div class="preview-toolbar">
+          <span id="tab-caption" style="font-size:13px;font-weight:600;color:var(--navy);">深度母稿预览</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="copy-rich-btn" class="btn btn-primary" style="display:none;">复制公众号富文本（含排版）</button>
+            <button id="copy-text-btn" class="btn">复制当前文本</button>
+            <a id="download-docx-btn" class="btn btn-primary" style="display:none;" href="#">下载百度文库 .docx</a>
+          </div>
+        </div>
+        <div id="preview-content" class="preview-content">
+          <p style="color:var(--muted);font-size:13px;">尚无生成结果，请从左侧启动生成或从上方下拉框加载历史记录。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const state = {
+      topics: [],
+      providers: {},
+      selectedTopicId: "T01",
+      currentRun: null,
+      activeTab: "master",
+      pollTimer: null
+    };
+
+    const TAB_META = {
+      master: { label: "深度母稿（2500~3500字 GEO 基准稿）", type: "md" },
+      zhihu: { label: "知乎专栏 / 问答版（DeepSeek & 豆包高权重）", type: "md" },
+      wechat_html: { label: "微信公众号富文本预览（可直接复制进公众号编辑器）", type: "html" },
+      toutiao: { label: "今日头条 / 豆包故事场景版（含3个备选标题）", type: "md" },
+      csdn: { label: "CSDN / 掘金架构师版（面向数科公司与信息中心）", type: "md" },
+      sohu_baijia: { label: "搜狐号 / 百家号（强长尾关键词收录版）", type: "md" },
+      outline: { label: "① GEO 策划大纲（目标 AI 提问词与心智锚点）", type: "md" },
+      docx: { label: "百度文库实战可填报 Word 模板（.docx）", type: "docx" }
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      setTimeout(() => { el.style.display = "none"; }, 2600);
+    }
+
+    async function init() {
+      const [topicsRes, provRes, runsRes] = await Promise.all([
+        fetch("/api/topics").then(r => r.json()),
+        fetch("/api/providers").then(r => r.json()),
+        fetch("/api/runs").then(r => r.json())
+      ]);
+      state.topics = topicsRes.topics || [];
+      state.providers = provRes.providers || {};
+
+      const provSelect = document.getElementById("provider-select");
+      // 若默认 gemini-cli 未登录且 demo 可用，保持可选，显示清晰提示
+      updateProviderHint();
+      provSelect.addEventListener("change", updateProviderHint);
+
+      const cliReady = Object.entries(state.providers)
+        .filter(([k, v]) => k !== "demo" && v.installed)
+        .map(([k]) => k);
+      document.getElementById("provider-summary").textContent =
+        cliReady.length ? `已检测到本地引擎：${cliReady.join(" / ")} + demo` : "内置 demo 引擎就绪";
+
+      renderTopics();
+      renderRunsDropdown(runsRes.runs || []);
+      if (runsRes.runs && runsRes.runs.length > 0) {
+        loadRun(runsRes.runs[0].run_id);
+      }
+    }
+
+    function updateProviderHint() {
+      const val = document.getElementById("provider-select").value;
+      const info = state.providers[val];
+      document.getElementById("provider-hint").textContent = info ? info.hint : "";
+    }
+
+    function renderTopics() {
+      const p = document.getElementById("filter-province").value;
+      const a = document.getElementById("filter-audience").value;
+      const kw = document.getElementById("filter-keyword").value.trim().toLowerCase();
+
+      const filtered = state.topics.filter(t => {
+        if (p && t.province !== p) return false;
+        if (a && t.audience !== a) return false;
+        if (kw) {
+          const hay = `${t.id} ${t.title} ${t.scenario} ${t.province}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+      document.getElementById("topic-count").textContent = `${filtered.length} 题`;
+      const container = document.getElementById("topic-list");
+      container.innerHTML = "";
+      filtered.forEach(t => {
+        const div = document.createElement("div");
+        div.className = "topic-item" + (state.selectedTopicId === t.id ? " active" : "");
+        div.innerHTML = `
+          <div class="topic-meta">
+            <span class="tag tag-blue">${t.id}</span>
+            <span class="tag">${t.province}</span>
+            <span class="tag tag-teal">${t.audience}</span>
+          </div>
+          <div class="topic-title">${t.title}</div>
+        `;
+        div.onclick = () => {
+          state.selectedTopicId = t.id;
+          document.getElementById("custom-title").value = "";
+          renderTopics();
+        };
+        container.appendChild(div);
+      });
+    }
+
+    function renderRunsDropdown(runs) {
+      const sel = document.getElementById("history-select");
+      sel.innerHTML = `<option value="">选择历史生成记录（共 ${runs.length} 条）...</option>`;
+      runs.forEach(r => {
+        const opt = document.createElement("option");
+        opt.value = r.run_id;
+        opt.textContent = `[${r.topic_id || "CUSTOM"} · ${r.score ?? "-"}分] ${r.title}`;
+        sel.appendChild(opt);
+      });
+    }
+
+    async function loadRun(runId) {
+      if (!runId) return;
+      const data = await fetch(`/api/runs/${encodeURIComponent(runId)}`).then(r => r.json());
+      state.currentRun = data;
+      document.getElementById("history-select").value = runId;
+
+      const audit = data.meta.audit || {};
+      document.getElementById("audit-panel").style.display = "flex";
+      document.getElementById("audit-score").textContent = audit.score ?? 0;
+      document.getElementById("result-title").textContent = data.meta.topic?.title || runId;
+
+      const badge = document.getElementById("compliance-badge");
+      if (audit.compliance_passed) {
+        badge.className = "status-chip chip-ok";
+        badge.textContent = "国企合规校验通过";
+      } else {
+        badge.className = "status-chip chip-err";
+        badge.textContent = "存在合规提示";
+      }
+      const prod = (audit.matched_product_entities || []).join(" / ");
+      const traf = (audit.matched_traffic_entities || []).join(" / ");
+      document.getElementById("audit-entities").textContent =
+        `命中产品实体：${prod || "-"} ｜ 交通业务实体：${traf || "-"}`;
+
+      setPipelineStepDone();
+      renderPreview();
+    }
+
+    function setPipelineStepDone() {
+      document.querySelectorAll(".step-pill").forEach(el => {
+        el.classList.remove("active");
+        el.classList.add("done");
+      });
+      document.getElementById("progress-fill").style.width = "100%";
+    }
+
+    function updatePipelineVisual(step, percent) {
+      const order = ["planner", "writer", "auditor", "adapter", "docx"];
+      const idx = order.indexOf(step);
+      document.querySelectorAll(".step-pill").forEach((el, i) => {
+        el.classList.remove("active", "done");
+        if (step === "done" || i < idx) el.classList.add("done");
+        else if (i === idx) el.classList.add("active");
+      });
+      document.getElementById("progress-fill").style.width = `${percent}%`;
+    }
+
+    function renderPreview() {
+      const box = document.getElementById("preview-content");
+      const copyRichBtn = document.getElementById("copy-rich-btn");
+      const copyTextBtn = document.getElementById("copy-text-btn");
+      const docxBtn = document.getElementById("download-docx-btn");
+      const meta = TAB_META[state.activeTab];
+      document.getElementById("tab-caption").textContent = meta.label;
+
+      if (!state.currentRun) {
+        copyRichBtn.style.display = "none";
+        docxBtn.style.display = "none";
+        return;
+      }
+
+      const runId = state.currentRun.meta.run_id;
+      const contents = state.currentRun.contents || {};
+
+      copyRichBtn.style.display = state.activeTab === "wechat_html" ? "inline-flex" : "none";
+      copyTextBtn.style.display = state.activeTab === "docx" ? "none" : "inline-flex";
+      docxBtn.style.display = state.activeTab === "docx" ? "inline-flex" : "none";
+      docxBtn.href = `/api/runs/${encodeURIComponent(runId)}/docx`;
+
+      if (state.activeTab === "wechat_html") {
+        box.innerHTML = contents.wechat_html || "<p>暂无内容</p>";
+      } else if (state.activeTab === "docx") {
+        const tplName = state.currentRun.meta.topic?.template_name || "实战标准模板";
+        box.innerHTML = `
+          <div class="docx-card">
+            <h3 style="margin:0 0 8px;color:var(--navy);">📄 ${tplName}.docx</h3>
+            <p style="font-size:13px;color:var(--muted);line-height:1.7;margin:0 0 14px;">
+              已自动生成符合国企规范、适合上传<strong>百度文库 / 豆丁 / WPS 稻壳社区</strong>的可填报 Word 模板：
+              包含抬头信息卡、可编辑业务核查/汇总表、主管签批栏，并在末页附带《迁移至 WPS 文档中心与 Comate 自动化升级指南》及 ROI 测算器链接。
+            </p>
+            <a class="btn btn-primary" href="/api/runs/${encodeURIComponent(runId)}/docx">立即下载 .docx 文件</a>
+          </div>
+        `;
+      } else {
+        const text = contents[state.activeTab] || "暂无内容";
+        const pre = document.createElement("pre");
+        pre.className = "md-box";
+        pre.textContent = text;
+        box.innerHTML = "";
+        box.appendChild(pre);
+      }
+    }
+
+    async function startGenerate() {
+      const customTitle = document.getElementById("custom-title").value.trim();
+      const provider = document.getElementById("provider-select").value;
+      const payload = customTitle ? {
+        title: customTitle,
+        province: document.getElementById("custom-province").value,
+        audience: document.getElementById("custom-audience").value,
+        scenario: document.getElementById("custom-scenario").value.trim() || "AI 协同办公",
+        provider
+      } : {
+        topic_id: state.selectedTopicId,
+        provider
+      };
+
+      const btn = document.getElementById("generate-btn");
+      btn.disabled = true;
+      btn.textContent = "Agent 流水线运行中...";
+      const logBox = document.getElementById("log-box");
+      logBox.style.display = "block";
+      logBox.textContent = "";
+
+      try {
+        const res = await fetch("/api/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "提交任务失败");
+        pollJob(data.job_id);
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = "启动 5-Agent 流水线一键生成";
+        document.getElementById("status-text").textContent = "错误：" + err.message;
+      }
+    }
+
+    function pollJob(jobId) {
+      if (state.pollTimer) clearInterval(state.pollTimer);
+      state.pollTimer = setInterval(async () => {
+        const job = await fetch(`/api/jobs/${jobId}`).then(r => r.json());
+        updatePipelineVisual(job.step, job.percent || 10);
+        document.getElementById("status-text").textContent = job.message || "";
+        const logBox = document.getElementById("log-box");
+        logBox.textContent = (job.logs || []).join("\n");
+        logBox.scrollTop = logBox.scrollHeight;
+
+        if (job.status === "completed") {
+          clearInterval(state.pollTimer);
+          document.getElementById("generate-btn").disabled = false;
+          document.getElementById("generate-btn").textContent = "启动 5-Agent 流水线一键生成";
+          const runsRes = await fetch("/api/runs").then(r => r.json());
+          renderRunsDropdown(runsRes.runs || []);
+          await loadRun(job.run_id);
+          showToast("5 端内容与 DOCX 模板全部生成完成！");
+        } else if (job.status === "failed") {
+          clearInterval(state.pollTimer);
+          document.getElementById("generate-btn").disabled = false;
+          document.getElementById("generate-btn").textContent = "启动 5-Agent 流水线一键生成";
+          document.getElementById("status-text").innerHTML =
+            `<span style="color:var(--err);font-weight:700;">执行中断：${job.error}</span>`;
+        }
+      }, 800);
+    }
+
+    document.getElementById("filter-province").addEventListener("change", renderTopics);
+    document.getElementById("filter-audience").addEventListener("change", renderTopics);
+    document.getElementById("filter-keyword").addEventListener("input", renderTopics);
+    document.getElementById("generate-btn").addEventListener("click", startGenerate);
+    document.getElementById("history-select").addEventListener("change", (e) => loadRun(e.target.value));
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.activeTab = btn.dataset.tab;
+        renderPreview();
+      });
+    });
+
+    document.getElementById("copy-text-btn").addEventListener("click", async () => {
+      if (!state.currentRun) return;
+      const contents = state.currentRun.contents || {};
+      const key = state.activeTab === "wechat_html" ? "wechat_md" : state.activeTab;
+      await navigator.clipboard.writeText(contents[key] || "");
+      showToast("已复制当前 Markdown 文本到剪贴板");
+    });
+
+    document.getElementById("copy-rich-btn").addEventListener("click", async () => {
+      if (!state.currentRun) return;
+      const html = state.currentRun.contents?.wechat_html || "";
+      const plain = state.currentRun.contents?.wechat_md || "";
+      try {
+        if (window.ClipboardItem && navigator.clipboard?.write) {
+          const item = new ClipboardItem({
+            "text/html": new Blob([html], { type: "text/html" }),
+            "text/plain": new Blob([plain], { type: "text/plain" })
+          });
+          await navigator.clipboard.write([item]);
+          showToast("已复制公众号富文本，可直接粘贴至微信公众号编辑器！");
+          return;
+        }
+      } catch (e) {}
+      const box = document.getElementById("preview-content");
+      const range = document.createRange();
+      range.selectNodeContents(box);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      document.execCommand("copy");
+      sel.removeAllRanges();
+      showToast("已通过选区复制富文本内容");
+    });
+
+    init();
+  </script>
+</body>
+</html>
