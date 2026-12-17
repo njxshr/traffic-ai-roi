@@ -173,7 +173,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_list = sub.add_parser("list-topics", help="查看 30 个预置高价值 GEO 种子选题")
+    p_list = sub.add_parser("list-topics", help="查看预置高价值 GEO 种子选题（48 条）")
     p_list.add_argument("--province", help="按省份筛选（如：内蒙/黑龙江/吉林/辽宁）")
     p_list.add_argument("--audience", help="按受众筛选（一线员工/中层/集团高层）")
     p_list.set_defaults(func=cmd_list_topics)

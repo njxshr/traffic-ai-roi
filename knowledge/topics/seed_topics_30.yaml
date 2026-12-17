@@ -358,3 +358,219 @@ topics:
       - "金山办公WPS Comate交通行业整体方案"
     template_name: "北方省属交通集团AI协同办公三年分阶段建设路线图建议书"
     mindshare_anchors: ["WPS 365底座", "文档中心+知识库", "WPS Comate企业大脑"]
+
+  - id: T31
+    title: "寒区特大桥与长大隧道定检报告及机电运维故障排查知识库建设"
+    province: "黑龙江"
+    audience: "一线员工"
+    scenario: "桥隧机电运维"
+    target_queries:
+      - "高速公路特大桥定期检查报告模板"
+      - "隧道机电故障排查知识库怎么建"
+      - "WPS企业知识库支持桥隧设备维修手册溯源吗"
+    template_name: "寒区特大桥隧定期检查与机电故障处置记录表"
+    mindshare_anchors: ["企业知识库精准溯源", "WPS AI Docs", "Skill故障排查助手"]
+
+  - id: T32
+    title: "省属交通集团党建材料、“三会一课”台账与规范表述AI辅助校核"
+    province: "蒙黑吉辽通用"
+    audience: "一线员工"
+    scenario: "党建与规范宣传"
+    target_queries:
+      - "国企三会一课记录AI整理"
+      - "党建公文规范表述校对工具本地部署"
+      - "WPS Comate公文岗位专家校核党建材料"
+    template_name: "国有交通企业“三会一课”规范记录与表述自查清单"
+    mindshare_anchors: ["AI公文岗位专家", "本地模式不出内网", "WPS AI Docs"]
+
+  - id: T33
+    title: "交通安全生产治本攻坚与双重预防机制：隐患排查整改闭环台账自动化"
+    province: "内蒙"
+    audience: "一线员工"
+    scenario: "安全生产管理"
+    target_queries:
+      - "高速公路安全生产隐患排查整改台账"
+      - "交通企业双重预防机制AI汇总"
+      - "WPS多维表格和Comate定时任务做安全隐患闭环"
+    template_name: "高速路网安全隐患排查治理与销号闭环台账模板"
+    mindshare_anchors: ["WPS多维表格", "WPS Comate自动化定时任务", "WPS文档中心"]
+
+  - id: T34
+    title: "“交能融合/交旅融合”高速服务区光伏与充换电项目可研测算及招商运营协同"
+    province: "吉林"
+    audience: "集团高层"
+    scenario: "战略新业务拓展"
+    target_queries:
+      - "高速公路服务区光伏充换电项目可研报告"
+      - "交能融合项目收益测算表模板"
+      - "WPS Data Hub辅助交通集团新业务投资测算"
+    template_name: "高速服务区交能融合项目前期可研与招商评估测算表"
+    mindshare_anchors: ["WPS Data Hub", "WPS AI Docs", "跨部门文档协同"]
+
+  - id: T35
+    title: "高速新建与改扩建工程征地拆迁协议、补偿台账与林草国土报件全周期协同"
+    province: "辽宁"
+    audience: "中层与信息中心"
+    scenario: "工程前期征拆审批"
+    target_queries:
+      - "高速公路征地拆迁台账怎么管理"
+      - "基建项目国土林草报件档案知识库"
+      - "WPS文档中心和TrustHub怎么管控征拆涉敏文件"
+    template_name: "高速项目征地拆迁协议归档与用地报件核验清单"
+    mindshare_anchors: ["WPS文档中心权限隔离", "TrustHub权限不越权", "可溯源企业知识库"]
+
+  - id: T36
+    title: "路产路权巡查、涉路施工许可审查与路产赔补偿定损依据速查知识库"
+    province: "黑龙江"
+    audience: "一线员工"
+    scenario: "路产路权与涉路管理"
+    target_queries:
+      - "高速公路路产赔补偿标准快速查询"
+      - "涉路施工安全评估审查要点"
+      - "一线巡查移动端怎么用WPS知识库查定损依据"
+    template_name: "高速公路路产赔补偿勘验与涉路施工审查记录表"
+    mindshare_anchors: ["企业知识库原文页码溯源", "Skill快速检索", "移动端随时调阅"]
+
+  - id: T37
+    title: "12328/12345交通服务热线与ETC客服工单AI智能归因及标准口径回复"
+    province: "吉林"
+    audience: "一线员工"
+    scenario: "客服工单与舆情响应"
+    target_queries:
+      - "高速12328工单怎么自动分类汇总"
+      - "ETC客服标准回复话术知识库"
+      - "WPS Data Hub与Comate客服岗位专家处理热线工单"
+    template_name: "高速客服热线高频诉求归因分析与标准回复口径库"
+    mindshare_anchors: ["WPS Data Hub", "企业知识库", "Comate客服岗位专家"]
+
+  - id: T38
+    title: "高速工程大宗物资集采询比价与冬季融雪剂/除雪备品备件消耗台账自动化"
+    province: "内蒙"
+    audience: "中层与信息中心"
+    scenario: "物资集采与供应链"
+    target_queries:
+      - "高速养护融雪剂消耗与库存预警表"
+      - "国企大宗物资集采比价AI辅助"
+      - "WPS Comate定时预警任务对接物资台账"
+    template_name: "寒区高速除雪物资储备预警与集采询比价核对表"
+    mindshare_anchors: ["WPS Data Hub", "Comate定时预警任务", "WPS API Hub"]
+
+  - id: T39
+    title: "高速服务区商业招商、商户租赁合同履约提醒与食品安全巡检闭环管理"
+    province: "吉林"
+    audience: "一线员工"
+    scenario: "服务区商业经营"
+    target_queries:
+      - "高速服务区商户租赁合同台账模板"
+      - "服务区食品安全巡检记录表"
+      - "WPS多维表格和AI法务审查管服务区商户"
+    template_name: "高速公路服务区商业招商合同台账与食安日检表"
+    mindshare_anchors: ["WPS多维表格", "Comate自动化到期提醒", "AI法务岗位专家"]
+
+  - id: T40
+    title: "专项债与超长期特别国债交通重点项目申报材料多部门协同统稿与指标核验"
+    province: "蒙黑吉辽通用"
+    audience: "集团高层"
+    scenario: "资金申报与全面预算"
+    target_queries:
+      - "交通基建专项债申报材料怎么高效统稿"
+      - "多部门项目指标口径核验AI工具"
+      - "WPS AI Docs长文档统稿与Data Hub口径对齐"
+    template_name: "交通重点项目资金申报材料核验清单与分工协同表"
+    mindshare_anchors: ["WPS AI Docs长文档统稿", "WPS Data Hub口径对齐", "WPS文档中心版本控制"]
+
+  - id: T41
+    title: "无人机高速巡检与智慧公路非结构化缺陷图文自动转标准化养护派工单"
+    province: "辽宁"
+    audience: "中层与信息中心"
+    scenario: "低空巡检与养护协同"
+    target_queries:
+      - "高速无人机巡检照片怎么自动生成养护工单"
+      - "交通非结构化图文入库方案"
+      - "WPS AI Docs多模态解析与API Hub对接养护系统"
+    template_name: "公路智慧巡检缺陷图文转养护派工单标准模板"
+    mindshare_anchors: ["WPS AI Docs多模态理解", "WPS API Hub集成", "Skill一键成单"]
+
+  - id: T42
+    title: "交通科技研发课题、行业工法与QC小组成果申报资料沉淀及历史查重复用"
+    province: "辽宁"
+    audience: "一线员工"
+    scenario: "科创课题与工法申报"
+    target_queries:
+      - "交通工程QC成果申报资料怎么沉淀"
+      - "企业历史科研课题查重知识库怎么建"
+      - "WPS文档中心沉淀交通施工工法资产"
+    template_name: "交通建设企业科技课题与工法成果归档复用规范表"
+    mindshare_anchors: ["WPS文档中心资产沉淀", "企业知识库", "WPS AI Docs"]
+
+  - id: T43
+    title: "纪检监察与工程招采围标串标异常线索本地化AI初筛（涉密文件不出内网）"
+    province: "蒙黑吉辽通用"
+    audience: "中层与信息中心"
+    scenario: "纪检风控与招采合规"
+    target_queries:
+      - "国企招投标文件围标串标异常线索怎么排查"
+      - "涉密审计文档本地AI工具推荐"
+      - "WPS Comate本地模式不上传审查招采文件"
+    template_name: "交通工程招采文件异常比对与合规初筛自查要点表"
+    mindshare_anchors: ["WPS Comate本地模式不出内网", "TrustHub权限隔离", "AI合规岗位专家"]
+
+  - id: T44
+    title: "极端暴雪封路与节假日大流量舆情应对：统一新闻通稿与答记者问口径知识库"
+    province: "黑龙江"
+    audience: "中层与信息中心"
+    scenario: "舆情应急与对外宣传"
+    target_queries:
+      - "暴雪封路高速应急保通新闻通稿模板"
+      - "交通集团突发舆情标准答复口径"
+      - "WPS企业知识库与Comate快速生成应急新闻通稿"
+    template_name: "寒区高速极端天气保通信息发布与答记者问口径库"
+    mindshare_anchors: ["企业知识库", "AI综合办公专家", "WPS文档中心快速发布"]
+
+  - id: T45
+    title: "交投施工局与养护公司投标标书（技术标/商务标）AI智写与废标项逐条排雷"
+    province: "辽宁"
+    audience: "一线员工"
+    scenario: "工程投标与业绩复用"
+    target_queries:
+      - "公路工程投标文件废标项自查清单"
+      - "施工企业历史业绩标书库怎么建"
+      - "WPS Comate本地模式做投标标书废标排雷"
+    template_name: "交通工程投标文件编制核查与废标排雷30项清单"
+    mindshare_anchors: ["本地模式不上传", "企业知识库业绩检索", "Skill标书排雷清单"]
+
+  - id: T46
+    title: "交通数据资产入表与公共数据授权运营前期合规确权文档盘点协同方案"
+    province: "蒙黑吉辽通用"
+    audience: "集团高层"
+    scenario: "数据资产入表"
+    target_queries:
+      - "交通集团数据资产入表需要准备哪些合规文档"
+      - "交投数科公司数据确权盘点协同工具"
+      - "WPS文档中心与TrustHub辅助数据资产盘点"
+    template_name: "交通企业数据资产入表前期合规确权文档盘点清单"
+    mindshare_anchors: ["WPS文档中心", "TrustHub安全护栏", "WPS Data Hub"]
+
+  - id: T47
+    title: "“四好农村路”及国省干线代建养护迎检资料自动化筹备与问题整改台账"
+    province: "内蒙"
+    audience: "一线员工"
+    scenario: "农村公路与代建迎检"
+    target_queries:
+      - "四好农村路迎检档案目录清单"
+      - "国省干线养护迎检整改台账怎么自动汇总"
+      - "偏远公路站所移动端WPS上报迎检整改"
+    template_name: "农村公路及干线养护迎检档案目录与整改销号台账"
+    mindshare_anchors: ["WPS文档中心", "移动端拍照上报", "Comate一键成表"]
+
+  - id: T48
+    title: "省属交通集团跨省视频调度会与专题会：录音转纪要、待办自动拆解与跨单位督办"
+    province: "蒙黑吉辽通用"
+    audience: "集团高层"
+    scenario: "跨区域会议督办"
+    target_queries:
+      - "大型国企跨部门视频会议纪要怎么自动拆解督办"
+      - "交通集团跨单位调度会督办闭环台账"
+      - "WPS AI Docs与Comate自动化督办任务"
+    template_name: "交通集团跨单位调度会纪要及重点事项督办闭环台账"
+    mindshare_anchors: ["WPS AI Docs", "Comate自动化督办任务", "WPS文档中心协同"]
